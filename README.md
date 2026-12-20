@@ -27,3 +27,9 @@ npm run preview
 ```
 
 Service worker zapisuje odwiedzone zasoby aplikacji i stronę startową w pamięci podręcznej przeglądarki. Po pierwszym uruchomieniu aplikacja może działać bez połączenia. Instalacja PWA wymaga HTTPS (albo `localhost` podczas pracy lokalnej); opcję „Dodaj do ekranu początkowego” udostępnia przeglądarka.
+
+## Publikacja na GitHub Pages
+
+Repozytorium zawiera workflow GitHub Actions, który po każdym pushu do `main` buduje aplikację i publikuje katalog `dist`. Dla repozytorium `ChomaK18/sudoku-kids` aplikacja jest budowana ze ścieżką `/sudoku-kids/`.
+
+W ustawieniach repozytorium wybierz **Settings → Pages → Build and deployment → Source: GitHub Actions**. Następnie sprawdź zakładkę **Actions**: po zakończonym workflow link do opublikowanej strony pojawi się w szczegółach wdrożenia. Zwykle będzie to `https://chomak18.github.io/sudoku-kids/`.

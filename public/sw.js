@@ -1,15 +1,20 @@
-const CACHE_NAME = 'sudoku-razem-v3'
+const CACHE_NAME = 'sudoku-razem-v4'
+const APP_BASE_URL = new URL('./', self.location.href)
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME)
-      const shellResponse = await fetch('/')
-      await cache.put('/', shellResponse.clone())
+      const shellResponse = await fetch(APP_BASE_URL)
+      await cache.put(APP_BASE_URL.href, shellResponse.clone())
       const shellHtml = await shellResponse.text()
       const appAssets = [...shellHtml.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
         .map((match) => match[1])
-      await cache.addAll(['/manifest.webmanifest', '/pwa-icon.svg', ...appAssets])
+      await cache.addAll([
+        new URL('manifest.webmanifest', APP_BASE_URL).href,
+        new URL('pwa-icon.svg', APP_BASE_URL).href,
+        ...appAssets,
+      ])
     })(),
   )
   self.skipWaiting()
@@ -52,7 +57,7 @@ self.addEventListener('fetch', (event) => {
         const cachedResponse = await caches.match(event.request)
         if (cachedResponse) return cachedResponse
         if (event.request.mode === 'navigate') {
-          return caches.match('/')
+          return caches.match(APP_BASE_URL.href)
         }
         return Response.error()
       }),

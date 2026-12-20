@@ -211,7 +211,7 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Sudoku razem — strona główna">
+        <a className="brand" href={import.meta.env.BASE_URL} aria-label="Sudoku razem — strona główna">
           <span className="brand-mark" aria-hidden="true">🧩</span>
           <span>Sudoku razem</span>
         </a>

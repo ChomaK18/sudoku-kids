@@ -1,16 +1,29 @@
-# React + Vite
+# Sudoku razem
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Obrazkowe sudoku dla małych dzieci. Gra działa bez zewnętrznych usług i może zostać zainstalowana jako aplikacja PWA.
 
-Currently, two official plugins are available:
+## Uruchomienie lokalne
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+## Gra
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Plansze 4 × 4 (regiony 2 × 2), 6 × 6 (regiony 2 × 3) i 9 × 9 (regiony 3 × 3).
+- Proste, losowo generowane układy z poprawnym rozwiązaniem.
+- Możliwość uzupełniania planszy obrazkami albo cyframi.
+- Cztery wbudowane kolekcje obrazków: zwierzątka, owoce, kosmos i kształty.
+- Wybór rozmiaru planszy, trybu i kolekcji w ustawieniach dla rodzica.
+- Opcjonalne podświetlanie powtarzającego się elementu w wierszu lub kolumnie po błędnej próbie.
+- Dziecko wybiera puste pole, a następnie obrazek; może też wyczyścić wpis.
 
-## Expanding the Oxlint configuration
+## Budowanie i tryb offline
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```sh
+npm run build
+npm run preview
+```
+
+Service worker zapisuje odwiedzone zasoby aplikacji i stronę startową w pamięci podręcznej przeglądarki. Po pierwszym uruchomieniu aplikacja może działać bez połączenia. Instalacja PWA wymaga HTTPS (albo `localhost` podczas pracy lokalnej); opcję „Dodaj do ekranu początkowego” udostępnia przeglądarka.

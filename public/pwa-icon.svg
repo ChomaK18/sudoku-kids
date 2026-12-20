@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="120" fill="#e2f2e9"/>
+  <rect x="84" y="84" width="344" height="344" rx="48" fill="#fff" stroke="#526b60" stroke-width="16"/>
+  <path d="M198 92v328M314 92v328M92 198h328M92 314h328" fill="none" stroke="#a9bcae" stroke-width="12"/>
+  <rect x="104" y="104" width="76" height="76" rx="18" fill="#fff0c8"/>
+  <rect x="332" y="104" width="76" height="76" rx="18" fill="#e8f4eb"/>
+  <rect x="104" y="332" width="76" height="76" rx="18" fill="#fbe8df"/>
+  <rect x="332" y="332" width="76" height="76" rx="18" fill="#eff0fb"/>
+  <text x="142" y="164" text-anchor="middle" font-size="48">⭐</text>
+  <text x="370" y="164" text-anchor="middle" font-size="48">🐻</text>
+  <text x="142" y="392" text-anchor="middle" font-size="48">🍎</text>
+  <text x="370" y="392" text-anchor="middle" font-size="48">🧩</text>
+</svg>

@@ -170,6 +170,17 @@ function App() {
             matchingCells.push(rowIndex * size + column)
           }
         })
+        game.board.forEach((line, rowIndex) => {
+          line.forEach((value, columnIndex) => {
+            const isSameCell = rowIndex === row && columnIndex === column
+            const isSameRegion =
+              Math.floor(rowIndex / boxRows) === Math.floor(row / boxRows) &&
+              Math.floor(columnIndex / boxCols) === Math.floor(column / boxCols)
+            if (!isSameCell && isSameRegion && value === symbol) {
+              matchingCells.push(rowIndex * size + columnIndex)
+            }
+          })
+        })
         setHighlightedCells(matchingCells)
       } else {
         setHighlightedCells([])
@@ -370,10 +381,10 @@ function App() {
                     if (!event.target.checked) setHighlightedCells([])
                   }}
                 />
-                <span>Podświetlaj powtórzenia w wierszu i kolumnie</span>
+                <span>Podświetlaj powtórzenia w rzędzie, kolumnie i regionie</span>
               </label>
               <p className="settings-inline-note">
-                Po błędnej próbie podświetli wystąpienie wybranego elementu w wierszu lub kolumnie.
+                Po błędnej próbie podświetli wybrane elementy powtarzające się w rzędzie, kolumnie lub regionie.
               </p>
 
               <label htmlFor="icon-collection">Zestaw obrazków</label>

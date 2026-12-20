@@ -16,7 +16,7 @@ npm run dev
 - Możliwość uzupełniania planszy obrazkami albo cyframi.
 - Cztery wbudowane kolekcje obrazków: zwierzątka, owoce, kosmos i kształty.
 - Wybór rozmiaru planszy, trybu i kolekcji w ustawieniach dla rodzica.
-- Opcjonalne podświetlanie powtarzającego się elementu w wierszu lub kolumnie po błędnej próbie.
+- Opcjonalne podświetlanie powtarzającego się elementu w wierszu, kolumnie i regionie po błędnej próbie.
 - Dziecko wybiera puste pole, a następnie obrazek; może też wyczyścić wpis.
 
 ## Budowanie i tryb offline

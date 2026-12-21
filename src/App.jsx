@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const PUZZLES = {
@@ -100,6 +100,7 @@ function isValidSolution(board, boxRows, boxCols) {
 }
 
 function App() {
+  const [installPrompt, setInstallPrompt] = useState(null)
   const [variant, setVariant] = useState('4')
   const [collection, setCollection] = useState('animals')
   const [mode, setMode] = useState('pictures')
@@ -119,6 +120,35 @@ function App() {
       ? Array.from({ length: size }, (_, index) => String(index + 1))
       : COLLECTIONS[activeCollection].symbols.slice(0, size)
   const filledCount = game.board.flat().filter(Boolean).length
+
+  useEffect(() => {
+    function handleBeforeInstallPrompt(event) {
+      event.preventDefault()
+      setInstallPrompt(event)
+    }
+
+    function handleAppInstalled() {
+      setInstallPrompt(null)
+    }
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+    window.addEventListener('appinstalled', handleAppInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+      window.removeEventListener('appinstalled', handleAppInstalled)
+    }
+  }, [])
+
+  async function installApp() {
+    if (!installPrompt) return
+    try {
+      await installPrompt.prompt()
+      await installPrompt.userChoice
+      setInstallPrompt(null)
+    } catch (error) {
+      console.error('Nie udało się otworzyć instalatora aplikacji:', error)
+    }
+  }
 
   function startGame() {
     setGame(createPuzzle(variant, collection, mode))
@@ -226,7 +256,14 @@ function App() {
           <span className="brand-mark" aria-hidden="true">🧩</span>
           <span>Sudoku razem</span>
         </a>
-        <span className="offline-badge"><span /> Gra offline</span>
+        <div className="topbar-actions">
+          {installPrompt && (
+            <button className="install-button" type="button" onClick={installApp}>
+              <span aria-hidden="true">⬇</span> Zainstaluj
+            </button>
+          )}
+          <span className="offline-badge"><span /> Gra offline</span>
+        </div>
       </header>
 
       <section className="intro" aria-labelledby="page-title">

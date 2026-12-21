@@ -12,6 +12,28 @@
   border-bottom: 1px solid #e8e7df;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.install-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  background: #e2f2e9;
+  color: #36704a;
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.install-button:hover {
+  background: #d7eddd;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -586,6 +608,15 @@
 
   .topbar {
     height: 64px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .install-button {
+    padding: 0 9px;
+    font-size: 11px;
   }
 
   .intro {

@@ -26,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-Service worker zapisuje odwiedzone zasoby aplikacji i stronę startową w pamięci podręcznej przeglądarki. Po pierwszym uruchomieniu aplikacja może działać bez połączenia. Instalacja PWA wymaga HTTPS (albo `localhost` podczas pracy lokalnej); opcję „Dodaj do ekranu początkowego” udostępnia przeglądarka.
+Service worker zapisuje odwiedzone zasoby aplikacji i stronę startową w pamięci podręcznej przeglądarki. Po pierwszym uruchomieniu aplikacja może działać bez połączenia. Instalacja PWA wymaga HTTPS (albo `localhost` podczas pracy lokalnej). Na Androidzie Chrome może pokazać przycisk „Zainstaluj”, gdy spełnione są warunki instalacji; zależy to m.in. od wersji przeglądarki i wcześniejszej aktywności na stronie. Jeśli przycisk się nie pojawia, użyj menu Chrome → „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Na iPhonie/iPadzie użyj Udostępnij → „Dodaj do ekranu początkowego”.
 
 ## Publikacja na GitHub Pages
 

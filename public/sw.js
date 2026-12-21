@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sudoku-razem-v4'
+const CACHE_NAME = 'sudoku-razem-v5'
 const APP_BASE_URL = new URL('./', self.location.href)
 
 self.addEventListener('install', (event) => {
@@ -13,6 +13,8 @@ self.addEventListener('install', (event) => {
       await cache.addAll([
         new URL('manifest.webmanifest', APP_BASE_URL).href,
         new URL('pwa-icon.svg', APP_BASE_URL).href,
+        new URL('pwa-icon-192.png', APP_BASE_URL).href,
+        new URL('pwa-icon-512.png', APP_BASE_URL).href,
         ...appAssets,
       ])
     })(),
